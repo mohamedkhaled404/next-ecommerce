@@ -17,7 +17,10 @@ api.interceptors.response.use(
   (r) => r,
   async (err) => {
     const original = err.config;
-    if (err.response?.status === 401 && !original._retry) {
+    const url = original?.url ?? '';
+    const isAuthRequest = url.includes('/auth/login') || url.includes('/auth/register') || url.includes('/auth/refresh') || url.includes('/auth/logout');
+
+    if (err.response?.status === 401 && original && !original._retry && !isAuthRequest) {
       original._retry = true;
       const { data } = await api.post('/auth/refresh');
       setAccessToken(data.accessToken);

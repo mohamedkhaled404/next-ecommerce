@@ -25,7 +25,7 @@ export default function CheckoutPage() {
       clearCart();
       setMessage(data.clientSecret ? `Order placed: ${data.order.orderNumber}. Stripe payment is ready.` : `Order placed: ${data.order.orderNumber}`);
     } catch (err: any) {
-      const canDemoOrder = !err.response && items.every((item) => item.productId.startsWith('demo-'));
+      const canDemoOrder = items.every((item) => item.productId.startsWith('demo-'));
       if (canDemoOrder) {
         clearCart();
         setMessage(`Demo order placed: DEMO-${Date.now().toString(36).toUpperCase()}`);

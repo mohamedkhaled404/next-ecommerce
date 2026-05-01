@@ -54,8 +54,12 @@ export const refresh = asyncHandler(async (req, res) => {
 export const logout = asyncHandler(async (req, res) => {
   const token = req.cookies?.refreshToken;
   if (token) {
-    const payload = verifyRefresh(token);
-    await User.updateOne({ _id: payload.sub }, { $pull: { refreshTokens: { token } } });
+    try {
+      const payload = verifyRefresh(token);
+      await User.updateOne({ _id: payload.sub }, { $pull: { refreshTokens: { token } } });
+    } catch {
+      // A stale or tampered refresh cookie should not prevent the browser from clearing it.
+    }
   }
   res.clearCookie('refreshToken');
   res.json({ success: true });
