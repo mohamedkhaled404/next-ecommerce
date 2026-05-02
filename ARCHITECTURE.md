@@ -1,5 +1,7 @@
 # E-commerce Platform — Architecture & Implementation Guide
 
+> **Note (2026):** The repository is a **single Next.js app** (API Route Handlers + Mongoose). The Express service described below has been **merged into** `src/app/api/v1/`. See `README.md` for current setup.
+
 **Stack:** Next.js 14 (App Router) · Node.js + Express · MongoDB + Mongoose · Redis (optional) · Stripe · Cloudinary · Nodemailer
 **Scope (v1):** Core shop · Admin panel · Seller/vendor system
 
